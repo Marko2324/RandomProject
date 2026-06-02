@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 День Рандом Выборов — Фестиваль профессий</title>
+    <style>
+        :root {
+            --bg: #0f0f1a;
+            --card-bg: #1a1a2e;
+            --accent: #ff6b6b;
+            --accent2: #feca57;
+            --accent3: #48dbfb;
+            --accent4: #ff9ff3;
+            --accent5: #54a0ff;
+            --text: #e8e8e8;
+            --text-muted: #b0b0b0;
+            --border: #2a2a3e;
+            --input-bg: #12121f;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Анимированный фон с плавающими частицами */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            15% {
+                transform: translateX(-6px) rotate(-2deg);
+            }
+            30% {
+                transform: translateX(6px) rotate(2deg);
+            }
+            45% {
+                transform: translateX(-4px) rotate(-1deg);
+            }
+            60% {
+                transform: translateX(4px) rotate(1deg);
+            }
+            75% {
+                transform: translateX(-2px);
+            }
+            90% {
+                transform: translateX(2px);
+            }
+        }
+
+        @keyframes cardFlip {
+            0% {
+                transform: rotateY(0deg) scale(1);
+            }
+            40% {
+                transform: rotateY(90deg) scale(1.05);
+            }
+            60% {
+                transform: rotateY(90deg) scale(1.05);
+            }
+            100% {
+                transform: rotateY(0deg) scale(1);
+            }
+        }
+
+        @keyframes confettiDrop {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glowPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 107, 107, 0.3), 0 0 60px rgba(255, 107, 107, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 107, 107, 0.6), 0 0 90px rgba(255, 107, 107, 0.25);
+            }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Хедер */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            transition: var(--transition);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: #fff;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #ee5a5a);
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(255, 107, 107, 0.35);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 28px rgba(255, 107, 107, 0.55);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--accent3);
+        }
+        .btn-outline:hover {
+            background: rgba(72, 219, 251, 0.1);
+            border-color: #fff;
+        }
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .highlight {
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 0 60px;
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero h1 .emoji {
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+            font-size: 3.5rem;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 36px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Карточка-тянучка */
+        .card-pull-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 50px 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            overflow: visible;
+        }
+        .card-pull-section h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .card-pull-section .instruction {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .card-stack {
+            position: relative;
+            width: 180px;
+            height: 240px;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            perspective: 800px;
+        }
+        .card-visual {
+            width: 180px;
+            height: 240px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(145deg, #2c2c4a, #1e1e35);
+            border: 2px solid var(--border);
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            transition: var(--transition);
+            user-select: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+        .card-visual.card-back {
+            z-index: 2;
+            background: repeating-linear-gradient(45deg, #2a2a45, #2a2a45 8px, #232340 8px, #232340 16px);
+            border: 2px dashed var(--accent2);
+        }
+        .card-visual.card-front {
+            z-index: 1;
+            background: linear-gradient(145deg, #fffef5, #ffeaa7);
+            color: #1a1a2e;
+            font-weight: 900;
+            font-size: 1rem;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: center;
+            border: 3px solid var(--accent2);
+        }
+        .card-visual.card-front .prof-icon {
+            font-size: 3rem;
+        }
+        .card-visual.card-front .prof-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .card-stack.flipping .card-back {
+            animation: cardFlip 0.7s ease-in-out;
+        }
+        .card-stack.flipped .card-back {
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .card-stack.flipped .card-front {
+            z-index: 3;
+        }
+        .card-stack.shaking .card-back {
+            animation: shake 0.6s ease-in-out;
+        }
+
+        .pulled-result {
+            margin-top: 16px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            min-height: 40px;
+            color: var(--accent2);
+            transition: var(--transition);
+        }
+        .pull-again {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--accent3);
+            cursor: pointer;
+            text-decoration: underline;
+            display: inline-block;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+        .pull-again.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Сетка преимуществ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px 24px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent3);
+            box-shadow: 0 12px 32px rgba(72, 219, 251, 0.15);
+        }
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Расписание */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .schedule-item {
+            display: flex;
+            gap: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .schedule-item:hover {
+            border-color: var(--accent4);
+        }
+        .schedule-time {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--accent3);
+            white-space: nowrap;
+            min-width: 80px;
+        }
+        .schedule-info h5 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        .schedule-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Регистрация */
+        .registration-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 50px 36px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+        .registration-section h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+        .registration-section .sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 50px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            color: #fff;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--accent3);
+            box-shadow: 0 0 0 4px rgba(72, 219, 251, 0.1);
+        }
+        .form-group select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--accent3), var(--accent5));
+            color: #0f0f1a;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+        .btn-submit:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(72, 219, 251, 0.4);
+        }
+        .form-success {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .form-success.show {
+            display: block;
+        }
+        .form-success .check-icon {
+            font-size: 4rem;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        .form-success h3 {
+            margin-top: 12px;
+            color: var(--accent2);
+        }
+
+        /* Конфетти */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            animation: confettiDrop linear forwards;
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Модалка */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .modal {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            animation: pulse 0.4s ease-out;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            .hero h1 .emoji {
+                font-size: 2.4rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+            nav {
+                gap: 12px;
+                font-size: 0.85rem;
+            }
+            .card-stack {
+                width: 140px;
+                height: 190px;
+            }
+            .card-visual {
+                width: 140px;
+                height: 190px;
+                font-size: 2.5rem;
+            }
+            .card-visual.card-front {
+                font-size: 0.85rem;
+                padding: 12px;
+            }
+            .card-visual.card-front .prof-icon {
+                font-size: 2rem;
+            }
+            .schedule-item {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Частицы фона -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container">
+            <div class="logo">🎲 Random Choice Day</div>
+            <nav>
+                <a href="#about">О фестивале</a>
+                <a href="#try">Попробовать</a>
+                <a href="#schedule">Расписание</a>
+                <a href="#register">Регистрация</a>
+            </nav>
+            <a href="#register" class="btn btn-primary">Записаться</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="about">
+        <div class="container">
+            <div class="hero-badge">⚡ Единственный в своём роде</div>
+            <h1>
+                <span class="emoji">🎲</span> День<br>Рандом Выборов
+            </h1>
+            <p>
+                Тянешь карточку — получаешь профессию — идёшь на <strong>живую встречу</strong> с профессионалом.
+                Никаких учебников, только реальные люди и их опыт.
+            </p>
+            <div class="hero-buttons">
+                <a href="#try" class="btn btn-primary btn-large">🎯 Тянуть карточку</a>
+                <a href="#register" class="btn btn-outline btn-large">📋 Регистрация</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section id="how">
+        <div class="container">
+            <h2 class="section-title">Как это <span class="highlight">работает</span></h2>
+            <p class="section-subtitle">Случайность — лучший способ открыть то, о чём ты даже не думал.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🃏</span>
+                    <h4>Тянешь карточку</h4>
+                    <p>Нажимаешь на виртуальную карточку (или тянешь настоящую на входе) и получаешь случайную профессию.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🗣️</span>
+                    <h4>Идёшь на встречу</h4>
+                    <p>Профессионал рассказывает о своей работе честно: плюсы, минусы, зарплаты, будни.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💡</span>
+                    <h4>Принимаешь решение</h4>
+                    <p>После фестиваля ты знаешь о профессиях не из интернета, а от реальных людей.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎁</span>
+                    <h4>Бонусы</h4>
+                    <p>Каждый участник получает стикерпак, доступ к закрытому чату и скидку на курсы профориентации.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Попробовать карточку -->
+    <section id="try">
+        <div class="container">
+            <h2 class="section-title">🎯 <span class="highlight">Тяни карточку</span> прямо сейчас</h2>
+            <p class="section-subtitle">Почувствуй азарт! Какая профессия выпадет тебе?</p>
+            <div class="card-pull-section" id="cardPullSection">
+                <h3>🃏 Твоя карточка</h3>
+                <p class="instruction">Нажми на карточку, чтобы вытянуть случайную профессию</p>
+                <div class="card-stack" id="cardStack">
+                    <div class="card-visual card-back" id="cardBack">❓</div>
+                    <div class="card-visual card-front" id="cardFront">
+                        <span class="prof-icon"></span>
+                        <span class="prof-name"></span>
+                    </div>
+                </div>
+                <div class="pulled-result" id="pulledResult"></div>
+                <span class="pull-again" id="pullAgain" onclick="resetCard()">🔄 Тянуть ещё раз</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание -->
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">📅 <span class="highlight">Расписание</span> фестиваля</h2>
+            <p class="section-subtitle">15 июня 2026 года • Городской Дворец Молодёжи • Вход свободный</p>
+            <div class="schedule-list">
+                <div class="schedule-item">
+                    <div class="schedule-time">10:00</div>
+                    <div class="schedule-info">
+                        <h5>🎤 Открытие и welcome-кофе</h5>
+                        <span>Знакомство с концепцией, раздача карточек</span>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">10:30</div>
+                    <div class="schedule-info">
+                        <h5>🃏 Первый раунд «Тяни карточку»</h5>
+                        <span>Случайное распределение по секциям</span>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">11:00–13:00</div>
+                    <div class="schedule-info">
+                        <h5>🗣️ Встречи с профессионалами (блок 1)</h5>
+                        <span>IT, Дизайн, Медицина, Инженерия, Маркетинг</span>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">13:00–14:00</div>
+                    <div class="schedule-info">
+                        <h5>🍕 Обед и нетворкинг</h5>
+                        <span>Свободное общение, зона «Вопрос-ответ»</span>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">14:00–16:00</div>
+                    <div class="schedule-info">
+                        <h5>🗣️ Встречи с профессионалами (блок 2)</h5>
+                        <span>Наука, Искусство, Предпринимательство, Журналистика</span>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">16:30</div>
+                    <div class="schedule-info">
+                        <h5>🎉 Закрытие и розыгрыш призов</h5>
+                        <span>Подведение итогов, вручение сертификатов</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Регистрация -->
+    <section id="register">
+        <div class="container">
+            <div class="registration-section" id="registrationFormContainer">
+                <h2>📋 <span class="highlight">Регистрация</span> на фестиваль</h2>
+                <p class="sub">Заполни форму — и мы пришлём тебе QR-билет на почту</p>
+                <form id="regForm" onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label for="name">👤 Твоё имя</label>
+                        <input type="text" id="name" placeholder="Иван Петров" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">📧 Электронная почта</label>
+                        <input type="email" id="email" placeholder="ivan@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">🎂 Возраст</label>
+                        <select id="age" required>
+                            <option value="" disabled selected>Выбери возрастную группу</option>
+                            <option value="14-16">14–16 лет</option>
+                            <option value="17-18">17–18 лет</option>
+                            <option value="19-21">19–21 год</option>
+                            <option value="22+">22 года и старше</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interests">🔍 Что тебе интересно? (можно несколько)</label>
+                        <select id="interests" multiple style="border-radius: var(--radius-sm); min-height: 100px;">
+                            <option value="it">💻 IT и программирование</option>
+                            <option value="design">🎨 Дизайн и креатив</option>
+                            <option value="medicine">🏥 Медицина</option>
+                            <option value="engineering">⚙️ Инженерия</option>
+                            <option value="marketing">📣 Маркетинг и PR</option>
+                            <option value="science">🔬 Наука и исследования</option>
+                            <option value="art">🎭 Искусство и культура</option>
+                            <option value="business">💼 Предпринимательство</option>
+                            <option value="journalism">📰 Журналистика</option>
+                        </select>
+                        <span style="font-size:0.75rem;color:var(--text-muted);">Удерживай Ctrl/Cmd для выбора нескольких</span>
+                    </div>
+                    <button type="submit" class="btn-submit">🎟️ Зарегистрироваться</button>
+                </form>
+                <div class="form-success" id="formSuccess">
+                    <div class="check-icon">✅</div>
+                    <h3>Ты зарегистрирован!</h3>
+                    <p style="color:var(--text-muted);">Проверь почту — мы отправили QR-билет. До встречи на фестивале! 🎉</p>
+                    <button class="btn btn-primary" style="margin-top:16px;" onclick="resetForm()">Зарегистрировать ещё одного</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Фестиваль «День Рандом Выборов» • Сделано с ❤️ для абитуриентов</p>
+            <p style="margin-top:4px;">📍 Городской Дворец Молодёжи • 15 июня 2026 • 10:00–17:00</p>
+        </div>
+    </footer>
+
+    <!-- Конфетти-контейнер -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // ============ ЧАСТИЦЫ ФОНА ============
+        const particlesContainer = document.getElementById('particles');
+        const particleColors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd',
+        '#01a3a4'];
+        for (let i = 0; i < 35; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.backgroundColor = particleColors[Math.floor(Math.random() * particleColors.length)];
+            particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // ============ КАРТОЧКА С ПРОФЕССИЯМИ ============
+        const professions = [
+            { name: 'Веб-разработчик', icon: '💻', color: '#54a0ff' },
+            { name: 'Хирург', icon: '🏥', color: '#ff6b6b' },
+            { name: 'Графический дизайнер', icon: '🎨', color: '#ff9ff3' },
+            { name: 'Инженер-робототехник', icon: '🤖', color: '#5f27cd' },
+            { name: 'Маркетолог', icon: '📣', color: '#feca57' },
+            { name: 'Учёный-биолог', icon: '🔬', color: '#01a3a4' },
+            { name: 'Журналист', icon: '📰', color: '#48dbfb' },
+            { name: 'Предприниматель', icon: '💼', color: '#ff9f43' },
+            { name: 'Архитектор', icon: '🏛️', color: '#a29bfe' },
+            { name: 'Психолог', icon: '🧠', color: '#fd79a8' },
+            { name: 'Шеф-повар', icon: '👨‍🍳', color: '#e17055' },
+            { name: 'Пилот', icon: '✈️', color: '#74b9ff' },
+        ];
+
+        const cardStack = document.getElementById('cardStack');
+        const cardBack = document.getElementById('cardBack');
+        const cardFront = document.getElementById('cardFront');
+        const pulledResult = document.getElementById('pulledResult');
+        const pullAgain = document.getElementById('pullAgain');
+        let currentProfession = null;
+        let isFlipped = false;
+
+        cardStack.addEventListener('click', () => {
+            if (isFlipped) return;
+            // Shake then flip
+            cardStack.classList.add('shaking');
+            cardBack.textContent = '🎲';
+            setTimeout(() => {
+                cardStack.classList.remove('shaking');
+                cardStack.classList.add('flipping');
+                // Pick random profession
+                const randomIndex = Math.floor(Math.random() * professions.length);
+                currentProfession = professions[randomIndex];
+                // Update card front
+                cardFront.querySelector('.prof-icon').textContent = currentProfession.icon;
+                cardFront.querySelector('.prof-name').textContent = currentProfession.name;
+                cardFront.style.background =
+                    `linear-gradient(145deg, ${currentProfession.color}22, ${currentProfession.color}44)`;
+                cardFront.style.borderColor = currentProfession.color;
+                setTimeout(() => {
+                    cardStack.classList.remove('flipping');
+                    cardStack.classList.add('flipped');
+                    isFlipped = true;
+                    pulledResult.innerHTML =
+                        `✨ Тебе выпала: <strong style="color:${currentProfession.color}">${currentProfession.icon} ${currentProfession.name}</strong>`;
+                    pullAgain.classList.add('visible');
+                    // Мини-конфетти
+                    spawnMiniConfetti();
+                }, 700);
+            }, 600);
+        });
+
+        function resetCard() {
+            cardStack.classList.remove('flipped', 'flipping', 'shaking');
+            cardBack.textContent = '❓';
+            cardFront.querySelector('.prof-icon').textContent = '';
+            cardFront.querySelector('.prof-name').textContent = '';
+            cardFront.style.background = 'linear-gradient(145deg, #fffef5, #ffeaa7)';
+            cardFront.style.borderColor = '#feca57';
+            pulledResult.innerHTML = '';
+            pullAgain.classList.remove('visible');
+            isFlipped = false;
+            currentProfession = null;
+        }
+
+        function spawnMiniConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4', '#ff9f43'];
+            for (let i = 0; i < 40; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.top = -(Math.random() * 40 + 10) + 'px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = Math.random() * 10 + 6 + 'px';
+                piece.style.height = Math.random() * 10 + 6 + 'px';
+                piece.style.animationDuration = Math.random() * 2 + 1.5 + 's';
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                container.appendChild(piece);
+                setTimeout(() => piece.remove(), 3000);
+            }
+        }
+
+        // ============ РЕГИСТРАЦИЯ ============
+        function handleRegistration(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const age = document.getElementById('age').value;
+            const interests = document.getElementById('interests').selectedOptions;
+
+            if (!name || !email || !age) {
+                alert('Пожалуйста, заполни все обязательные поля!');
+                return;
+            }
+            if (interests.length === 0) {
+                alert('Выбери хотя бы одно интересующее направление!');
+                return;
+            }
+
+            // Показать успех
+            document.getElementById('regForm').style.display = 'none';
+            document.getElementById('formSuccess').classList.add('show');
+
+            // Большое конфетти
+            spawnBigConfetti();
+
+            // Прокрутка к успеху
+            document.getElementById('registrationFormContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('regForm').style.display = 'block';
+            document.getElementById('formSuccess').classList.remove('show');
+            document.getElementById('regForm').reset();
+            document.getElementById('registrationFormContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function spawnBigConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4', '#ff9f43',
+            '#2ecc71', '#e74c3c'];
+            for (let i = 0; i < 100; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.top = -(Math.random() * 60 + 20) + 'px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = Math.random() * 14 + 8 + 'px';
+                piece.style.height = Math.random() * 14 + 8 + 'px';
+                piece.style.animationDuration = Math.random() * 3 + 2 + 's';
+                piece.style.animationDelay = Math.random() * 1 + 's';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+                container.appendChild(piece);
+                setTimeout(() => piece.remove(), 5000);
+            }
+        }
+
+        // ============ ПЛАВНЫЙ СКРОЛЛ ДЛЯ ВСЕХ ЯКОРНЫХ ССЫЛОК ============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
